@@ -30,7 +30,7 @@ Akshaya
 
 ## 🚀 Clone Repository
 
-To clone this repository, run the following command:
+To clone this repository, run the following command:-
 
 ```bash
 git clone https://github.com/Akshaya9746M/fraud-detection-analysis.git
