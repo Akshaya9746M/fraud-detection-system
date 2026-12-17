@@ -1,44 +1,55 @@
 
 #  Credit Card Transaction Fraud Detection Using Machine Learning
 
-## 1. Project Overview
+## 📌 Project Overview
 
-This project focuses on detecting fraudulent financial transactions using different Machine Learning classification algorithms.
+This project focuses on detecting fraudulent financial transactions using Machine Learning classification algorithms. It uses transaction-related information and user behaviour patterns to classify transactions as fraudulent or non-fraudulent.
 
-The main objective is to identify fraudulent and legitimate transactions and compare the performance of multiple ML models.
+The project includes data preprocessing, Exploratory Data Analysis (EDA), data visualisation, model building, hyperparameter tuning, and model evaluation.
 
+## 📂 Dataset Information
 
-The model classifies transactions into two categories:
+- **Dataset:** fraud_detection_elite_v3.csv
+- **Total Records:** 12,000
+- **Total Features:** 21
+- **Target Variable:** `is_fraud`
 
-- 0 – Non-Fraudulent
-- 1 – Fraudulent
+### Target Distribution
 
-## 2. Dataset Information
+| Class | Transactions | Percentage |
+|---|---:|---:|
+| Non-Fraud (0) | 11,536 | 96.13% |
+| Fraud (1) | 464 | 3.87% |
 
-Dataset Name: fraud_detection_elite_v3.csv
+The dataset contains no missing values.
 
-The dataset contains 12,000 rows and 16 columns.
+### Dataset Features
 
-### Features
+| Feature | Description |
+|---|---|
+| transaction_id | Unique transaction ID |
+| user_id | User identification |
+| amount | Transaction amount |
+| transaction_type | Type of transaction |
+| merchant_category | Merchant category |
+| timestamp | Transaction date and time |
+| transaction_frequency | Transaction frequency |
+| avg_user_amount | Average user transaction amount |
+| deviation_from_avg | Deviation from average amount |
+| transaction_gap_seconds | Time gap between transactions |
+| account_age_days | Account age |
+| failed_attempts | Failed transaction attempts |
+| device_type | Device used |
+| location | Transaction location |
+| is_foreign_transaction | Foreign transaction indicator |
+| unusual_amount_flag | Unusual amount indicator |
+| velocity_flag | Transaction velocity indicator |
+| new_device_flag | New device indicator |
+| location_change_flag | Location change indicator |
+| night_transaction_flag | Night transaction indicator |
+| is_fraud | Target variable |
 
-- amount
-- transaction_type
-- merchant_category
-- transaction_frequency
-- avg_user_amount
-- account_age_days
-- failed_attempts
-- device_type
-- location
-- is_foreign_transaction
-- unusual_amount_flag
-- velocity_flag
-- new_device_flag
-- location_change_flag
-- night_transaction_flag
-- is_fraud (Target Variable)
-
-## 3. Technologies Used
+## 🛠️ Technologies Used
 
 - Python
 - Pandas
@@ -47,120 +58,114 @@ The dataset contains 12,000 rows and 16 columns.
 - Scikit-learn
 - Jupyter Notebook
 
-## 4. Project Workflow
+## 🔍 Project Workflow
 
-### Step 1: Import Libraries
+### 1. Data Collection
+Loaded the financial transaction dataset using Pandas.
 
-Import the required Python libraries.
+### 2. Data Inspection
+- Dataset shape
+- Column information
+- Data types
+- Missing value checking
+- Statistical summary
 
-### Step 2: Load Dataset
+### 3. Exploratory Data Analysis (EDA)
 
-Load the CSV dataset using Pandas.
+Performed data analysis and visualisation to understand:
 
-### Step 3: Data Understanding
+- Fraud vs Non-Fraud transactions
+- Transaction types
+- Merchant categories
+- Device types
+- Transaction locations
 
-- Check dataset shape.
-- Display first and last records.
-- Check data types.
-- Identify missing values.
+### 4. Data Preprocessing
 
-### Step 4: Data Cleaning
+- Removed unnecessary identifier and time-related columns.
+- Encoded categorical variables using LabelEncoder.
+- Separated independent and dependent variables.
+- Split the dataset into training and testing sets.
+- Used 70% training data and 30% testing data.
 
-Remove unnecessary columns such as transaction IDs, user IDs, and timestamp-related fields where present.
+## 🤖 Machine Learning Algorithms
 
-### Step 5: Exploratory Data Analysis (EDA)
+Four classification algorithms were implemented.
 
-Analyze the dataset using value counts and understand the distribution of fraud and non-fraud transactions.
+### 1. K-Nearest Neighbors (KNN)
 
-### Step 6: Data Visualization
+Used KNN to classify transactions based on neighbouring data points.
 
-Create bar charts to visualize:
-- Fraud distribution
-- Transaction type
-- Merchant category
-- Device type
-- Transaction location
+**Hyperparameter Tuning using GridSearchCV:**
 
-### Step 7: Label Encoding
-
-Convert categorical columns into numerical values using LabelEncoder.
-
-### Step 8: Feature Selection
-
-Separate independent variables (X) and dependent variable (y).
-
-- X – Input features
-- y – Target variable (is_fraud)
-
-### Step 9: Train-Test Split
-
-Split the dataset into training and testing data.
-
-- Training: 70%
-- Testing: 30%
-- Random State: 42
-
-### Step 10: Feature Scaling
-
-Apply StandardScaler to normalize the feature values.
-
-### Step 11: Model Building
-
-Build the K-Nearest Neighbors classifier using KNeighborsClassifier.
-
-### Step 12: Model Training
-
-Train the KNN model using the training dataset.
-
-### Step 13: Prediction
-
-Predict fraud and non-fraud transactions using the testing dataset.
-
-### Step 14: Model Evaluation
-
-Evaluate the model using:
-
-- Accuracy Score
-- Confusion Matrix
-- Classification Report
-- Precision
-- Recall
-- F1-Score
-
-### Step 15: Hyperparameter Tuning
-
-Use GridSearchCV to find suitable KNN parameters.
-
-Parameters tested:
-- n_neighbors: 3, 5, 7, 9, 11
-- weights: uniform, distance
+- n_neighbors: [3, 5, 7, 9, 11]
+- weights: ['uniform', 'distance']
 - Cross-validation: 10 folds
 
-Best Parameters:
-
+**Best Parameters Recorded:**
 - n_neighbors = 11
 - weights = distance
 
-### Step 16: Final Model
+### 2. Random Forest Classifier
 
-Train the final KNN model using the best parameters and evaluate its performance.
+Implemented Random Forest using multiple decision trees.
 
+**Parameters:**
+- n_estimators = 100
+- random_state = 42
+- class_weight = balanced
 
-## 5. Model Accuracy
+### 3. Gaussian Naive Bayes
 
-The following accuracy values were obtained from the uploaded notebooks:
+Applied Gaussian Naive Bayes for probabilistic classification based on Bayes' theorem.
 
-| Machine Learning Algorithm | Accuracy |
+### 4. Decision Tree Classifier
+
+Implemented Decision Tree classification using the entropy criterion.
+
+## 📊 Model Performance
+
+The following accuracy values were recorded in the notebooks.
+
+| Algorithm | Accuracy |
 |---|---:|
-| K-Nearest Neighbors (KNN) | 96.00% |
+| KNN | 96.00% |
 | Random Forest | 96.67% |
-| Naive Bayes | 94.39% |
+| Gaussian Naive Bayes | 94.39% |
 | Decision Tree | 94.69% |
-| Support Vector Machine (SVM) | 96.17% |
 
-**Best Accuracy:** Random Forest achieved the highest accuracy of 96.67%.
+### Evaluation Metrics
 
-## 6. Installation
+The models were evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Confusion Matrix
+- Classification Report
+
+**Important:** The dataset is highly imbalanced. Therefore, accuracy alone is not sufficient. Fraud-class recall and F1-score are important when evaluating the ability to identify fraudulent transactions.
+
+## 📁 Project Structure
+
+```text
+Fraud-Detection/
+│
+├── fraud_detection_elite_v3.csv
+│
+├── fraud.ipynb
+│
+├── fraud.random_forest.ipynb
+│
+├── fraud_bayes.ipynb
+│
+├── fraud_decision_tree.ipynb
+│
+└── README.md
+```
+
+## ⚙️ Installation
 
 Install the required libraries:
 
@@ -168,31 +173,57 @@ Install the required libraries:
 pip install pandas numpy matplotlib scikit-learn jupyter
 ```
 
-## 7. How to Run the Project
+## ▶️ How to Run the Project
 
-1. Download or clone the project.
-2. Install the required libraries.
-3. Place the CSV dataset in the project folder.
-4. Open Jupyter Notebook or VS Code.
-5. Open the fraud detection notebook.
-6. Run all cells sequentially.
-7. View the model evaluation results.
+1. Download or clone the repository.
+2. Keep all notebooks and the CSV dataset in the same folder.
+3. Open Command Prompt or Terminal.
+4. Navigate to the project folder.
+5. Run:
 
-## 8. Project Structure
-
-```text
-Fraud-Detection/
-│
-├── fraud(2).ipynb
-├── fraud_detection_elite_v3.csv
-└── README.md
+```bash
+jupyter notebook
 ```
 
-## 9. Conclusion
+6. Open the notebooks and execute the cells one by one.
 
-This project demonstrates how Machine Learning can be used to identify fraudulent transactions using the KNN classification algorithm.
+**Note:** Make sure the CSV filename matches the filename used in the notebook code.
 
-It covers data preprocessing, exploratory data analysis, visualization, model training, evaluation, and hyperparameter tuning.
+## 🚀 Future Improvements
+
+- Improve fraud detection recall.
+- Apply SMOTE for handling class imbalance.
+- Perform advanced hyperparameter tuning.
+- Implement additional classification algorithms.
+- Compare models using Precision-Recall curves.
+- Develop an interactive fraud detection application using Streamlit.
+- Save trained models for future predictions.
+
+## ⚠️ Limitations
+
+- The dataset contains imbalanced classes.
+- The recorded models have relatively low fraud-class recall.
+- The models have not been validated for real-world financial deployment.
+- Further preprocessing and evaluation are required before production use.
+
+#
+## 🎯 Conclusion
+
+This Fraud Detection project demonstrates the application of Machine Learning techniques to identify potentially fraudulent financial transactions.
+
+By implementing and comparing four classification algorithms — K-Nearest Neighbors (KNN), Random Forest, Gaussian Naive Bayes, and Decision Tree — the project explores different approaches to fraud classification.
+
+Among the tested models, Random Forest achieved the highest recorded accuracy of **96.67%**. However, the evaluation also highlights the challenges of imbalanced datasets, particularly the need to improve fraud detection recall.
+
+Overall, this project provided practical experience in data preprocessing, Exploratory Data Analysis, data visualisation, model training, hyperparameter tuning, and performance evaluation.
+
+It also provides a foundation for further improvements in building more reliable and effective fraud detection systems.
+
+
+
+
+
+
 
 
 
